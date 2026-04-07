@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classroom Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff6b6b;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 15px;
+      width: 80%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 10px;
+      background: #4ecdc4;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .star {
+      font-size: 40px;
+      color: gold;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🌈 Classroom Dashboard</h1>
+
+<!-- DATE -->
+<div class="box">
+  <h2 id="date"></h2>
+</div>
+
+<!-- SCHEDULE -->
+<div class="box">
+  <h2>📚 Today's Subjects</h2>
+  <ul style="list-style:none; padding:0;">
+    <li>🧠 Math</li>
+    <li>📖 Reading</li>
+    <li>✏️ Writing</li>
+    <li>🌍 Social Studies</li>
+    <li>🎨 Art</li>
+  </ul>
+</div>
+
+<!-- TIMER -->
+<div class="box">
+  <h2>⏱️ Timer</h2>
+  <h1 id="timer">00:00</h1>
+  <button onclick="startTimer()">Start</button>
+  <button onclick="stopTimer()">Stop</button>
+  <button onclick="resetTimer()">Reset</button>
+</div>
+
+<!-- YOUTUBE MUSIC -->
+<div class="box">
+  <h2>🎵 Music Time</h2>
+  <iframe width="300" height="170"
+    src="https://www.youtube.com/embed/5MgBikgcWnY"
+    frameborder="0" allowfullscreen>
+  </iframe>
+</div>
+
+<!-- GROUP COUNTER -->
+<div class="box">
+  <h2>⭐ Team Points</h2>
+  <h1 id="points">0</h1>
+  <button onclick="addPoint()">+1 Point</button>
+  <div class="star" id="star">⭐</div>
+</div>
+
+<script>
+  // DATE
+  const today = new Date();
+  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById("date").innerText =
+    today.toLocaleDateString("en-US", options);
+
+  // TIMER
+  let seconds = 0;
+  let interval;
+
+  function startTimer() {
+    if (!interval) {
+      interval = setInterval(() => {
+        seconds++;
+        let min = String(Math.floor(seconds / 60)).padStart(2, '0');
+        let sec = String(seconds % 60).padStart(2, '0');
+        document.getElementById("timer").innerText = `${min}:${sec}`;
+      }, 1000);
+    }
+  }
+
+  function stopTimer() {
+    clearInterval(interval);
+    interval = null;
+  }
+
+  function resetTimer() {
+    stopTimer();
+    seconds = 0;
+    document.getElementById("timer").innerText = "00:00";
+  }
+
+  // POINTS
+  let points = 0;
+
+  function addPoint() {
+    points++;
+    document.getElementById("points").innerText = points;
+
+    if (points >= 10) {
+      document.getElementById("star").style.display = "block";
+    }
+  }
+</script>
+
+</body>
+</html>
